@@ -1,0 +1,17 @@
+version: '3.3'
+services:
+  mongodb:
+    image: mongo:4.4
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+#      MONGO_INITDB_DATABASE: logindb
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: adminpassword
+
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

@@ -1,0 +1,40 @@
+server:
+  port: 8003
+spring:
+
+
+  data:
+    mongodb:
+  #      host: localhost
+      username: admin
+      password: adminpassword
+#      database: logindb
+#      port: 27017
+      authentication-database: admin
+#      uri: mongodb://localhost/test
+    redis:
+      host: ${REDIS_SERVER:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:adminpassword}
+  application:
+    name: mongo-redis-login
+  main:
+    allow-bean-definition-overriding: true
+  jackson:
+    serialization:
+      write-self-references-as-null:
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: ERROR
+
+exchangerate:
+  api:
+    base-url: "https://free.e-api.net.pe"
+    connect-timeout: 5000
+    read-timeout: 5000
+    write-timeout: 5000
+application:
+  encryption:
+    key: 5SvXLE0nl1rOKb9NROPXNlLaV5NtTBeRhDjQYRQAs44=
